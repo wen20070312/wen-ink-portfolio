@@ -10,17 +10,17 @@
   ],
   "repos": {
     "cloud189-photo-wall": {
-      "title": "天翼云盘 3D 照片墙",
+      "title": "收藏相册 · 3D 照片墙",
       "kind": "3D",
-      "desc": "把天翼云盘里的照片铺成一颗可以拖拽旋转的 3D 球体：悬停放大、点击聚焦，还能直接上传和删除。",
+      "desc": "只读取仓库 album/ 里的收藏图片，铺成一颗可以拖拽旋转的 3D 球体：悬停放大、点击聚焦，纯静态只读展示。",
       "tags": [
         "Three.js",
         "TypeScript",
-        "3D 球面"
+        "本地只读"
       ],
       "links": [
         {
-          "label": "在线演示",
+          "label": "在线查看",
           "href": "https://wen20070312.github.io/cloud189-photo-wall/",
           "style": "primary",
           "icon": "arrow"
@@ -31,7 +31,7 @@
           "style": "quiet"
         }
       ],
-      "note": "线上为静态演示，真实云盘同步需本地运行代理"
+      "note": "只读取本地 album/ 里的收藏图片，无登录 / 上传 / 删除"
     },
     "wen-ink-portfolio": {
       "title": "墨间 · 本项目官网",

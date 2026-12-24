@@ -6,7 +6,7 @@ WEN 的个人作品官网，以水墨古建筑壁纸为背景，搭配飘落枫�
 
 ## 收录项目
 
-1. **生命的年轮 · 生活照片墙** — [GitHub](https://github.com/wen20070312/cloud189-photo-wall) · [在线查看](https://wen20070312.github.io/cloud189-photo-wall/)（把本地照片收进散落 / 环形 / 堆叠 / 展览四种形态，支持手势拨动、捏合缩放、划动翻页、自动演示、纯净画面、一键发圈与一键清图；照片存浏览器 IndexedDB，仅本设备可见）
+1. **生命的年轮 · 生活照片墙** — [GitHub](https://github.com/wen20070312/cloud189-photo-wall) · [在线查看](https://wen20070312.github.io/cloud189-photo-wall/)（把本地照片收进散落 / 环形 / 堆叠 / 展览四种形态，支持手势拨动、捏合缩放、划动翻页、自动演示、纯净画面、一键发圈与一键清图；网页与安卓 App 双端可用，照片存本机 IndexedDB，仅本设备可见）
 2. **墨间 · 本项目官网** — [GitHub](https://github.com/wen20070312/wen-ink-portfolio)（就是当前这个页面）
 3. **2027 新年营地** — [GitHub](https://github.com/wen20070312/newyear-camp) · [在线体验](https://newyear-photo-wall.app.workbuddy.host/?sharecode=XNRXWUIYPZ)
 4. **请假详情** — [GitHub](https://github.com/wen20070312/leave-detail) · [在线预览](https://wen20070312.github.io/leave-detail/)

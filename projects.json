@@ -12,11 +12,11 @@
     "cloud189-photo-wall": {
       "title": "生命的年轮 · 生活照片墙",
       "kind": "WEB",
-      "desc": "把本地照片收进一道会呼吸的年轮：散落、环形、堆叠、展览四种形态，支持手势拨动照片、捏合缩放、划动翻页，年份主题筛选、沉浸看图、45 秒自动演示，还能一键保存画面与生成发圈海报，或一键清图。",
+      "desc": "把本地照片收进一道会呼吸的年轮：散落、环形、堆叠、展览四种形态，支持手势拨动照片、捏合缩放、划动翻页，年份主题筛选、沉浸看图、45 秒自动演示，还能一键保存画面与生成发圈海报，或一键清图；网页与安卓 App 双端可用。",
       "tags": [
         "本地相册",
         "手势互动",
-        "一键发圈"
+        "安卓 App"
       ],
       "links": [
         {
@@ -26,12 +26,17 @@
           "icon": "arrow"
         },
         {
+          "label": "安卓 App 下载",
+          "href": "https://wen20070312.github.io/cloud189-photo-wall/download/life-in-rings.apk",
+          "style": "quiet"
+        },
+        {
           "label": "GitHub 源码",
           "href": "https://github.com/wen20070312/cloud189-photo-wall",
           "style": "quiet"
         }
       ],
-      "note": "照片只保存在当前浏览器（IndexedDB），仅本设备可见；上传后自动识别年份与主题"
+      "note": "照片只保存在当前浏览器 / App 的本地存储（IndexedDB），仅本设备可见；上传后自动识别年份与主题"
     },
     "wen-ink-portfolio": {
       "title": "墨间 · 本项目官网",

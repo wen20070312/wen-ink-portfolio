@@ -1,41 +1,76 @@
 # 墨间 · WEN 的数字造物
 
-WEN 的个人作品官网，以水墨古建筑壁纸为背景，搭配飘落枫叶、流动云雾与轻量视差动效；**没有音乐**。
+WEN 的个人作品官网。以一处**暗夜庭院**为幕：WebGL 实时渲染的山门、松树、石灯与朱红月亮，世界枫叶缓缓飘落，巨型 `WEN` 字模从草后升起；中英混排的文案收进「章」的阅读节奏，**桌面与触屏各自适配**。
 
 在线访问：https://wen20070312.github.io/wen-ink-portfolio/
 
-## 收录项目
+> 版式与场景基于 [ThreeUI · Kage Landing Page](https://threeui.com/landing-pages/kage-landing-page) 改写；全部图片、字体与 three.js 已下载到本仓库 `assets/`，页面不再请求任何外部资源。
 
-1. **生命的年轮 · 生活照片墙** — [GitHub](https://github.com/wen20070312/cloud189-photo-wall) · [在线查看](https://wen20070312.github.io/cloud189-photo-wall/)（把本地照片收进散落 / 环形 / 堆叠 / 展览四种形态，支持手势拨动、捏合缩放、划动翻页、自动演示、纯净画面、一键发圈与一键清图；网页与安卓 App 双端可用，照片存本机 IndexedDB，仅本设备可见）
-2. **墨间 · 本项目官网** — [GitHub](https://github.com/wen20070312/wen-ink-portfolio)（就是当前这个页面）
-3. **2027 新年营地** — [GitHub](https://github.com/wen20070312/newyear-camp) · [在线体验](https://newyear-photo-wall.app.workbuddy.host/?sharecode=XNRXWUIYPZ)
-4. **请假详情** — [GitHub](https://github.com/wen20070312/leave-detail) · [在线预览](https://wen20070312.github.io/leave-detail/)
-5. **程府物语 · iOS** — [GitHub](https://github.com/wen20070312/ChengFuStory)（私有仓库，需登录与访问权限）
-6. **我们的相册** — [GitHub](https://github.com/wen20070312/couple-album)
+## 页面结构
+
+| 区块 | 内容 |
+| --- | --- |
+| 序章 `#hero` | 中文主标「把想法，做成可以触摸的造物。」、巨型 WEN 字模、四枚概览数字、右下「年轮」预览窗、竖排「墨间造物」 |
+| 01 关于 `#gate` | 宣言标题 + 两段自述 + 四个数字（作品数、平台数、最近更新、好奇心） |
+| 02 精选 `#pathways` | 三张整卡可点的精选作品：生命的年轮 / 2027 新年营地 / 程府物语（卡片窗口里是实时 3D 场景） |
+| 03 全部作品 `#lessons` | 六件作品的 3×2 网格，整行可点（标题、类型、描述、打开 ↗），由 GitHub 自动同步 |
+| 04 未完待续 `#eternity` | 竖排 `AFTERGLOW` 收束 + 去 GitHub 的按钮 |
+| 页脚 | 品牌自述、作品列（随同步更新）、导航、链接 |
+
+## 触屏优先
+
+- 触屏设备上顶栏 / 抽屉导航直接显示中文（关于 · 精选 · 作品 · 联系），不依赖 hover 翻字
+- 精选卡片与作品行是**整块可点的链接**，点按直接打开；卡片箭头常显，按压有高亮反馈
+- 抽屉菜单每项 53px、汉堡按钮命中区外扩到约 54px，底部留出 iPhone 横条安全区
+- 移动端单列排布：作品卡纵向堆叠、精选卡单列、首屏隐藏竖排小字与预览窗
+- 没有 WebGL 的低端设备自动降级为静态排版（`no-webgl` 样式），内容与链接完全可用
+- 支持 `prefers-reduced-motion`，关闭动效后内容直接呈现
 
 ## 自动同步项目
 
-`index.html` 的项目卡片由 `scripts/sync-projects.mjs` 根据 `projects.json` 与 GitHub 仓库实时状态生成，并配有 GitHub Actions 工作流 `.github/workflows/sync-projects.yml`（每 15 分钟检查一次，也可在 Actions 页手动触发）：
+`index.html` 里可被改写的区块用注释标记包住，由 `scripts/sync-projects.mjs` 根据 `projects.json` 与 GitHub 仓库状态重写：
 
-- **新增公开仓库** → 自动出现在项目列表最前面（标题、描述取仓库信息，有 Pages 时附在线链接）
+- `<!-- PROJECTS:START --> … <!-- PROJECTS:END -->`：全部作品列表（`.les` 卡片）
+- `<!-- WORKS:START --> … <!-- WORKS:END -->`：页脚「作品」列
+- 同时更新作品数量、最近更新月份、首屏统计、页脚自述与 SEO / OG 文案
+
+规则与之前一致：
+
+- **新增公开仓库** → 自动出现在全部作品列表最前面
 - **删除仓库** → 自动从官网移除
-- **修改介绍 / 标签 / 私有项目** → 编辑 `projects.json` 里对应仓库的字段，提交后即生效
-- 同时自动更新首屏数量、区块标题、页脚小记与“核对日期”
+- **修改标题 / 描述 / 标签 / 私有项目** → 编辑 `projects.json` 对应字段即可
+- 公开仓库、私有仓库、`order` 排序都在 `projects.json` 里维护
 
-本地手动执行（可选，需 Node 20）：
+工作流 `.github/workflows/sync-projects.yml` 每 15 分钟检查一次，也可在 Actions 页手动触发。本地手动执行（需 Node 20）：
 
 ```bash
-node scripts/sync-projects.mjs
+GITHUB_TOKEN=你的令牌 node scripts/sync-projects.mjs
 ```
 
-## 页面说明
+## 目录
 
-- 单文件静态页面：`index.html`
-- 背景图、宣纸纹理与 favicon 已内嵌，不依赖本地资源路径
-- 动态效果：Canvas 飘叶、CSS 流雾、鼠标视差、滚动显现
-- 已适配 `prefers-reduced-motion`
-- 字体通过 Fontsource CDN 加载，离线时回退到本地字体
+```
+index.html                 单文件页面（样式与交互内联）
+projects.json              作品文案、链接、排序与私有条目
+assets/
+  css/fonts.css            字体声明（Onest + WenSerif）
+  fonts/*.woff2            Onest 四个字重、Noto Serif SC 按页面用字子集化
+  img/*.webp               场景前景、卡片静帧与纹理（14 张）
+  js/three.min.js          three.js（MIT）
+  favicon.ico / favicon-32.png / apple-touch-icon.png
+scripts/sync-projects.mjs  从 GitHub 同步作品列表
+.github/workflows/         Actions 定时同步
+```
 
-## 部署
+## 本地预览与部署
 
-仓库已启用 GitHub Pages，从 `main` 分支根目录发布。
+```bash
+python3 -m http.server 8080
+# 打开 http://127.0.0.1:8080/
+```
+
+纯静态站点，`main` 分支根目录直接由 GitHub Pages 发布，无需构建。
+
+- 中文字体由思源宋体（Noto Serif SC）按页面用字子集化而来；正文里的中文超出子集时自动回退到系统黑体，不影响阅读
+- 若大改文案并希望新增汉字也保持宋体，可用 `fontTools` 重新子集化后覆盖 `assets/fonts/wen-serif.woff2`
+- 场景全部运行时生成（Three.js），搭建任务带进度条加载；WebGL 不可用时自动走静态降级

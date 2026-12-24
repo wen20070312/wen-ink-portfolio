@@ -41,20 +41,26 @@
     "wen-ink-portfolio": {
       "title": "墨间 · 本项目官网",
       "kind": "WEB",
-      "desc": "你正在看的这个页面本身：一张古建筑水墨壁纸，配上飘落枫叶、流动雾气与轻微视差，装下全部作品入口。",
+      "desc": "你正在看的这个页面本身：以暗夜山门、朱月与 WebGL 庭院为幕，中英混排的个人作品入口，收录全部 GitHub 项目。",
       "tags": [
-        "单文件",
-        "Canvas 动效",
-        "水墨国风"
+        "WebGL",
+        "暗夜庭院",
+        "作品官网"
       ],
       "links": [
+        {
+          "label": "在线访问",
+          "href": "https://wen20070312.github.io/wen-ink-portfolio/",
+          "style": "primary",
+          "icon": "arrow"
+        },
         {
           "label": "GitHub 源码",
           "href": "https://github.com/wen20070312/wen-ink-portfolio",
           "style": "quiet"
         }
       ],
-      "note": "就是当前正在浏览的页面",
+      "note": "就是当前正在浏览的页面，桌面与触屏各自适配",
       "href": "https://wen20070312.github.io/wen-ink-portfolio/"
     },
     "newyear-camp": {

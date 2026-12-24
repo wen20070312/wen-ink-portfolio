@@ -1,10 +1,14 @@
 #!/usr/bin/env node
 /**
- * 把 GitHub 上现存的仓库同步进水墨官网 index.html 的项目列表。
+ * 把 GitHub 上现存的仓库同步进墨间官网 index.html。
  *
- * - 读取 projects.json：手工维护的卡片文案、链接、排序，以及私有仓库条目
+ * - 读取 projects.json：手工维护的标题、描述、链接、排序，以及私有仓库条目
  * - 调 GitHub API 拉公开仓库：自动发现新增仓库、移除已删除仓库、刷新更新时间
- * - 重写 index.html 里的卡片列表、项目数量、标题、页脚小记与核对日期
+ * - 重写页面里的作品列表（.cur）、作品数量与最近更新、页脚作品列、SEO 文案
+ *
+ * 页面里可被改写的区块用注释标记包住：
+ *   <!-- PROJECTS:START --> … <!-- PROJECTS:END -->   全部作品列表
+ *   <!-- WORKS:START --> … <!-- WORKS:END -->         页脚「作品」列
  *
  * 用法：node scripts/sync-projects.mjs
  * 环境变量：GITHUB_TOKEN（可选，提高 API 配额）
@@ -16,11 +20,7 @@ const ROOT = process.cwd();
 const CONFIG_FILE = path.join(ROOT, 'projects.json');
 const HTML_FILE = path.join(ROOT, 'index.html');
 const TOKEN = process.env.GITHUB_TOKEN || '';
-const NUMERALS = ['壹', '贰', '叁', '肆', '伍', '陆', '柒', '捌', '玖', '拾', '拾壹', '拾贰', '拾叁', '拾肆', '拾伍', '拾陆', '拾柒', '拾捌', '拾玖', '拾贰拾'];
 const CN_NUM = ['零', '一', '两', '三', '四', '五', '六', '七', '八', '九', '十'];
-
-const ARROW_SVG = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>';
-const LOCK_SVG = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="16" r="1"></circle><rect x="3" y="10" width="18" height="12" rx="2"></rect><path d="M7 10V7a5 5 0 0 1 10 0v3"></path></svg>';
 
 const esc = (s) =>
   String(s ?? '')
@@ -36,21 +36,12 @@ function cnNumber(n) {
   return String(n);
 }
 
-function numeral(i) {
-  return NUMERALS[i] ?? String(i + 1);
-}
-
 function ymd(dateStr) {
   return String(dateStr || '').slice(0, 10);
 }
 
-function fmtUpdated(dateStr) {
-  const d = ymd(dateStr) || ymd(new Date().toISOString());
-  return { iso: d, text: d.slice(0, 7).replace('-', '.') };
-}
-
 function todayCN() {
-  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10).replace(/-/g, '.');
+  return new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 }
 
 async function fetchPublicRepos(user) {
@@ -83,78 +74,52 @@ function normalizeEntry(name, override, repo) {
     links = auto;
   }
 
-  const topics = Array.isArray(repo?.topics) ? repo.topics : [];
-  const autoTags = [repo?.language, ...topics].filter(Boolean).slice(0, 3);
-  const tags = override?.tags?.length ? override.tags : autoTags.length ? autoTags : ['GitHub 仓库'];
-
   return {
     name,
-    id: override?.id || name.toLowerCase(),
     title,
     kind: override?.kind || repo?.language || 'REPO',
     desc: override?.desc || repo?.description || 'GitHub 上的项目仓库，详情见仓库首页。',
-    tags,
-    links: links.map((l) => ({ icon: l.icon || (l.style === 'quiet' ? undefined : 'arrow'), ...l })),
-    note: override?.note || '',
+    links: links.map((l) => ({ ...l })),
     private: priv,
     updated,
     href: override?.href || '',
   };
 }
 
-function renderCard(entry, index) {
+/** 每件作品在「全部作品」列表里的一行（.les 卡片） */
+function renderLes(entry, index) {
   const L = [];
   const ind = (n) => ' '.repeat(n);
-  const liClass = entry.private ? 'project project--private' : 'project';
-  L.push(`${ind(14)}<li class="${liClass}" id="project-${esc(entry.id)}" data-reveal style="--i: ${index}">`);
-  L.push(`${ind(16)}<span class="project__index" aria-hidden="true">${numeral(index)}</span>`);
-  L.push(`${ind(16)}<div class="project__body">`);
-  L.push(`${ind(18)}<p class="project__meta">`);
-  L.push(`${ind(20)}<span>${esc(entry.kind)}</span>`);
-  if (entry.private) {
-    L.push(`${ind(20)}<span class="status">`);
-    L.push(`${ind(22)}${LOCK_SVG}`);
-    L.push(`${ind(22)}私有仓库`);
-    L.push(`${ind(20)}</span>`);
-  }
-  const { iso, text } = fmtUpdated(entry.updated);
-  L.push(`${ind(20)}<span>更新 <time datetime="${iso}">${text}</time></span>`);
-  L.push(`${ind(18)}</p>`);
-
   const primary = entry.links.find((l) => l.style === 'primary') || entry.links[0];
-  const titleHref = entry.href || primary?.href || '#';
-  L.push(`${ind(18)}<h3 class="project__title">`);
-  L.push(`${ind(20)}<a href="${esc(titleHref)}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${esc(entry.title)}（新标签页）">${esc(entry.title)}</a>`);
-  L.push(`${ind(18)}</h3>`);
-  L.push(`${ind(18)}<p class="project__desc">${esc(entry.desc)}</p>`);
-  L.push(`${ind(18)}<ul class="project__tags" aria-label="项目标签">`);
-  for (const t of entry.tags) L.push(`${ind(20)}<li>${esc(t)}</li>`);
-  L.push(`${ind(18)}</ul>`);
-  L.push(`${ind(16)}</div>`);
-
-  L.push(`${ind(16)}<div class="project__actions">`);
-  for (const l of entry.links) {
-    const cls = l.style === 'quiet' ? 'project__link project__link--quiet' : 'project__link';
-    const icon = l.icon === 'arrow' ? ARROW_SVG : l.icon === 'lock' ? LOCK_SVG : '';
-    const aria = `aria-label="${esc(l.label)} · ${esc(entry.title)}（新标签页）"`;
-    if (icon) {
-      L.push(`${ind(18)}<a class="${cls}" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer" ${aria}>`);
-      L.push(`${ind(20)}${esc(l.label)}`);
-      L.push(`${ind(20)}${icon}`);
-      L.push(`${ind(18)}</a>`);
-    } else {
-      L.push(`${ind(18)}<a class="${cls}" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer" ${aria}>${esc(l.label)}</a>`);
-    }
-  }
-  if (entry.note) L.push(`${ind(18)}<p class="project__note">${esc(entry.note)}</p>`);
-  L.push(`${ind(16)}</div>`);
-  L.push(`${ind(14)}</li>`);
+  const to = entry.href || primary?.href || '#';
+  const action = entry.private ? '查看源码' : '打开';
+  L.push(`${ind(4)}<div class="les" data-les="${index}" data-cursor>`);
+  L.push(`${ind(6)}<span class="k">${String(index + 1).padStart(2, '0')}</span>`);
+  L.push(`${ind(6)}<h3>${esc(entry.title)}<em class="jp">${esc(entry.kind)}</em></h3>`);
+  L.push(`${ind(6)}<p>${esc(entry.desc)}</p>`);
+  L.push(`${ind(6)}<span class="t">${action} ↗</span><i class="bar"></i>`);
+  L.push(`${ind(6)}<a class="les-hit" href="${esc(to)}" target="_blank" rel="noopener noreferrer" aria-label="${action} ${esc(entry.title)}（新标签页）"></a>`);
+  L.push(`${ind(4)}</div>`);
   return L.join('\n');
 }
 
-function renderList(entries) {
-  const cards = entries.map((e, i) => renderCard(e, i)).join('\n\n');
-  return `            <ol class="project-list">\n${cards}\n            </ol>`;
+function renderProjects(entries) {
+  const rows = entries.map((e, i) => renderLes(e, i)).join('\n');
+  return `<!-- PROJECTS:START -->\n${rows}\n    <!-- PROJECTS:END -->`;
+}
+
+function renderWorks(entries) {
+  const rows = entries.slice(0, 4).map((e) => {
+    const primary = e.links.find((l) => l.style === 'primary') || e.links[0];
+    const to = e.href || primary?.href || '#';
+    return `      <li><a href="${esc(to)}" target="_blank" rel="noopener noreferrer" data-cursor>${esc(e.title)}</a></li>`;
+  }).join('\n');
+  return `<!-- WORKS:START -->\n${rows}\n      <!-- WORKS:END -->`;
+}
+
+function replaceBlock(html, re, replacement, label) {
+  if (!re.test(html)) throw new Error(`找不到页面里的${label}区块`);
+  return html.replace(re, () => replacement);
 }
 
 async function main() {
@@ -181,59 +146,62 @@ async function main() {
   for (const name of order) {
     const override = config.repos?.[name];
     const repo = repoMap.get(name);
-    if (override?.private) {
-      entries.push(normalizeEntry(name, override, repo));
-    } else if (repo) {
-      entries.push(normalizeEntry(name, override, repo));
-    }
+    if (override?.private) entries.push(normalizeEntry(name, override, repo));
+    else if (repo) entries.push(normalizeEntry(name, override, repo));
     // 既不在 GitHub 公开列表、也不是手工私有条目 → 视为已删除，跳过
   }
 
   const total = entries.length;
-  const privateCount = entries.filter((e) => e.private).length;
-  const publicCount = total - privateCount;
   const cn = cnNumber(total);
+  const gridCols = total > 3 && total % 3 === 0 ? '3' : '';
+  const latest = entries.map((e) => e.updated).filter(Boolean).sort().pop() || todayCN();
+  const updatedMonth = latest.slice(0, 7).replace('-', '.');
 
-  // 1) 卡片列表
-  const listRe = /            <ol class="project-list">[\s\S]*?            <\/ol>/;
-  if (!listRe.test(html)) throw new Error('找不到 <ol class="project-list"> 区块');
-  html = html.replace(listRe, renderList(entries));
-
-  // 2) 首屏数量与文案
-  html = html.replace(
-    /<p class="hero__meta">[\s\S]*?<\/p>/,
-    `<p class="hero__meta">${total} 个项目 <span aria-hidden="true">/</span> ${publicCount} 个公开 <span aria-hidden="true">/</span> ${privateCount} 个私有</p>`,
+  // 1) 全部作品列表 + 网格标记
+  html = replaceBlock(
+    html,
+    /<!-- PROJECTS:START -->[\s\S]*?<!-- PROJECTS:END -->/,
+    renderProjects(entries),
+    '作品列表',
   );
   html = html.replace(
-    /<p class="hero__lead">[\s\S]*?<\/p>/,
-    `<p class="hero__lead">这里收录我做出的${cn}件小东西：全部来自 GitHub 上现存的仓库，点击卡片就能打开或查看源码。</p>`,
+    /<div class="cur" id="cur"[^>]*>/,
+    () => `<div class="cur" id="cur"${gridCols ? ` data-grid="${gridCols}"` : ''}>`,
   );
-  html = html.replace(/(<h2 id="projects-title">)[\s\S]*?(<\/h2>)/, `$1${cn}件正在生长的小事$2`);
 
-  // 3) SEO / 社交分享描述
+  // 2) 页脚作品列
+  html = replaceBlock(
+    html,
+    /<!-- WORKS:START -->[\s\S]*?<!-- WORKS:END -->/,
+    renderWorks(entries),
+    '页脚作品列',
+  );
+
+  // 3) 首屏下方的数字与文案
+  html = html.replace(/(<b data-count-projects>)[\s\S]*?(<\/b>)/, (_, a, b) => `${a}${String(total).padStart(2, '0')}${b}`);
+  html = html.replace(/(<b data-updated>)[\s\S]*?(<\/b>)/, (_, a, b) => `${a}${updatedMonth}${b}`);
+  html = html.replace(
+    /(<span data-works-title>)[\s\S]*?(<\/span>)/,
+    (_, a, b) => `${a}${cn}个作品，三种平台，一份好奇心。${b}`,
+  );
+  html = html.replace(
+    /(<p data-foot-lead>)[\s\S]*?(<\/p>)/,
+    (_, a, b) => `${a}WEN 的个人作品官网。网页、应用、相册与一点水墨气息，${cn}件正在生长的小东西，都安静地收在这扇门后。${b}`,
+  );
+
+  // 4) SEO / 社交分享文案
   const titles = entries.map((e) => e.title).join('、');
   html = html.replace(
     /(<meta name="description" content=")[^"]*(")/,
-    `$1WEN 的个人作品官网：${esc(titles)}。水墨背景，无音乐，有飘叶与流雾。$2`,
+    (_, a, b) => `${a}WEN 的个人作品官网「墨间」：${esc(titles)}。网页、应用与一点水墨气息，都收在一扇安静的门后。${b}`,
   );
   html = html.replace(
     /(<meta property="og:description" content=")[^"]*(")/,
-    `$1把想法，安放在山水之间。${cn}件正在生长的数字作品。$2`,
+    (_, a, b) => `${a}把想法，做成可以触摸的造物。WEN 的个人作品官网，${cn}件正在生长的数字作品。${b}`,
   );
-
-  // 4) 卷尾小记与核对日期
-  const privateTitles = entries.filter((e) => e.private).map((e) => e.title.replace(/ · .*$/, ''));
-  const privateSentence = privateTitles.length
-    ? `，其中${privateTitles.join('、')}为私有仓库，需要登录并有权限后访问`
-    : '';
-  html = html.replace(
-    /(<p class="colophon__copy">)[\s\S]*?(<\/p>)/,
-    `$1背景选了这张古建筑水墨画；页面不播放音乐，只有飘叶、流雾和一点点视差。${cn}件项目都来自 GitHub 上现存的仓库${privateSentence}。$2`,
-  );
-  html = html.replace(/(<dt>核对日期<\/dt>\s*<dd>)[\s\S]*?(<\/dd>)/, `$1${todayCN()}$2`);
 
   await writeFile(HTML_FILE, html, 'utf8');
-  console.log(`[sync] ${total} 个项目（公开 ${publicCount} / 私有 ${privateCount}）：${entries.map((e) => e.name).join(', ')}`);
+  console.log(`[sync] ${total} 个作品（公开 ${entries.filter((e) => !e.private).length} / 私有 ${entries.filter((e) => e.private).length}），最近更新 ${updatedMonth}：${entries.map((e) => e.title).join('、')}`);
 }
 
 main().catch((error) => {

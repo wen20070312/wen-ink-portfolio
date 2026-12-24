@@ -6,7 +6,7 @@ WEN 的个人作品官网，以水墨古建筑壁纸为背景，搭配飘落枫�
 
 ## 收录项目
 
-1. **收藏相册 · 3D 照片墙** — [GitHub](https://github.com/wen20070312/cloud189-photo-wall) · [在线查看](https://wen20070312.github.io/cloud189-photo-wall/)（纯静态只读，读取仓库 `album/` 里的收藏图片）
+1. **自定义相册 · 3D 照片墙** — [GitHub](https://github.com/wen20070312/cloud189-photo-wall) · [在线查看](https://wen20070312.github.io/cloud189-photo-wall/)（页面上传本地照片，保存在浏览器 IndexedDB，仅本设备可见）
 2. **墨间 · 本项目官网** — [GitHub](https://github.com/wen20070312/wen-ink-portfolio)（就是当前这个页面）
 3. **2027 新年营地** — [GitHub](https://github.com/wen20070312/newyear-camp) · [在线体验](https://newyear-photo-wall.app.workbuddy.host/?sharecode=XNRXWUIYPZ)
 4. **请假详情** — [GitHub](https://github.com/wen20070312/leave-detail) · [在线预览](https://wen20070312.github.io/leave-detail/)

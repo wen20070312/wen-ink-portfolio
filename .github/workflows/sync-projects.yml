@@ -1,0 +1,44 @@
+name: 同步 GitHub 项目到官网
+
+on:
+  schedule:
+    # 每 15 分钟检查一次仓库变化（GitHub 可能会顺延执行时间）
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'projects.json'
+      - 'scripts/sync-projects.mjs'
+      - '.github/workflows/sync-projects.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 同步项目列表
+        run: node scripts/sync-projects.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 有变化就提交
+        run: |
+          if git diff --quiet -- index.html projects.json; then
+            echo "没有变化，跳过提交。"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html projects.json
+          git commit -m "chore: 自动同步 GitHub 项目列表"
+          git push

@@ -4,9 +4,7 @@
     "cloud189-photo-wall",
     "wen-ink-portfolio",
     "newyear-camp",
-    "leave-detail",
-    "ChengFuStory",
-    "couple-album"
+    "leave-detail"
   ],
   "repos": {
     "cloud189-photo-wall": {
@@ -106,46 +104,6 @@
           "label": "GitHub 源码",
           "href": "https://github.com/wen20070312/leave-detail",
           "style": "quiet"
-        }
-      ]
-    },
-    "ChengFuStory": {
-      "title": "程府物语 · iOS",
-      "kind": "iOS",
-      "private": true,
-      "updated": "2026-10-26",
-      "desc": "古风家宅题材的 AI 剧情聊天游戏。多角色、地点与时间系统，对话记忆保存在本机。",
-      "tags": [
-        "SwiftUI",
-        "iOS",
-        "AI 剧情"
-      ],
-      "links": [
-        {
-          "label": "查看私有仓库",
-          "href": "https://github.com/wen20070312/ChengFuStory",
-          "style": "primary",
-          "icon": "lock"
-        }
-      ],
-      "note": "需 GitHub 登录与访问权限",
-      "id": "chengfu-story"
-    },
-    "couple-album": {
-      "title": "我们的相册",
-      "kind": "PWA",
-      "desc": "带密码保护的情侣相册：照片墙、视频、时光时间线，还有在一起的天数。",
-      "tags": [
-        "PWA",
-        "相册",
-        "静态站点"
-      ],
-      "links": [
-        {
-          "label": "查看源码",
-          "href": "https://github.com/wen20070312/couple-album",
-          "style": "primary",
-          "icon": "arrow"
         }
       ]
     }

@@ -153,6 +153,7 @@ async function main() {
 
   const total = entries.length;
   const cn = cnNumber(total);
+  const kindCount = new Set(entries.map((e) => e.kind)).size;
   const gridCols = total > 3 && total % 3 === 0 ? '3' : '';
   const latest = entries.map((e) => e.updated).filter(Boolean).sort().pop() || todayCN();
   const updatedMonth = latest.slice(0, 7).replace('-', '.');
@@ -180,9 +181,10 @@ async function main() {
   // 3) 首屏下方的数字与文案
   html = html.replace(/(<b data-count-projects>)[\s\S]*?(<\/b>)/, (_, a, b) => `${a}${String(total).padStart(2, '0')}${b}`);
   html = html.replace(/(<b data-updated>)[\s\S]*?(<\/b>)/, (_, a, b) => `${a}${updatedMonth}${b}`);
+  html = html.replace(/(<b data-count-kinds>)[\s\S]*?(<\/b>)/, (_, a, b) => `${a}${String(kindCount).padStart(2, '0')}${b}`);
   html = html.replace(
     /(<span data-works-title>)[\s\S]*?(<\/span>)/,
-    (_, a, b) => `${a}${cn}个作品，三种平台，一份好奇心。${b}`,
+    (_, a, b) => `${a}${cn}个作品，${cnNumber(kindCount)}种平台，一份好奇心。${b}`,
   );
   html = html.replace(
     /(<p data-foot-lead>)[\s\S]*?(<\/p>)/,

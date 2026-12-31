@@ -6,10 +6,10 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>墨间 · WEN 的数字造物</title>
-<meta name="description" content="WEN 的个人作品官网「墨间」：diye-tianxia、wind-grass、triplea、wen20070312.github.io、triplea-web、生命的年轮 · 生活照片墙、墨间 · 本项目官网、2027 新年营地、请假详情。网页、应用与一点水墨气息，都收在一扇安静的门后。">
+<meta name="description" content="WEN 的个人作品官网「墨间」：龙榻之上 · 18+ 古风宫廷 AI 角色扮演、diye-tianxia、wind-grass、triplea、wen20070312.github.io、triplea-web、生命的年轮 · 生活照片墙、墨间 · 本项目官网、2027 新年营地、请假详情。网页、应用与一点水墨气息，都收在一扇安静的门后。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="墨间 · WEN 的数字造物">
-<meta property="og:description" content="把想法，做成可以触摸的造物。WEN 的个人作品官网，九件正在生长的数字作品。">
+<meta property="og:description" content="把想法，做成可以触摸的造物。WEN 的个人作品官网，十件正在生长的数字作品。">
 <meta property="og:url" content="https://wen20070312.github.io/wen-ink-portfolio/">
 <meta name="theme-color" content="#05070a">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
@@ -279,6 +279,64 @@ h1,h2,h3{ font-weight:400; margin:0; letter-spacing:-.005em; }
 .gate-stats{ display:flex; gap:clamp(24px,4vw,62px); margin-top:clamp(46px,8vh,96px); border-top:1px solid var(--line-soft); padding-top:24px; }
 .gate-stats div b{ display:block; font-size:clamp(22px,2.1vw,32px); font-weight:300; letter-spacing:-.02em; }
 .gate-stats div span{ font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); }
+
+/* — focus: 龙榻之上（本期焦点） */
+.hero-focus{ display:inline-flex; align-items:center; gap:10px; margin-top:20px; font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--bone-dim); transition:color .4s var(--ease); }
+.hero-focus:hover{ color:var(--bone); }
+.hero-focus b{ color:var(--ember); font-weight:600; font-size:10px; letter-spacing:.08em; }
+.hero-focus i{ font-style:normal; transition:transform .45s var(--ease-out); }
+.hero-focus:hover i{ transform:translate3d(3px,0,0); }
+.dt{ padding-top:clamp(44px,7vh,100px); }
+.dt-grid{ display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); gap:clamp(28px,5vw,84px); align-items:center; }
+.dt-copy .badge{ display:inline-flex; align-items:center; gap:9px; padding:6px 13px; border:1px solid var(--line); border-radius:100px; font-size:10px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--bone-dim); }
+.dt-copy .badge b{ color:var(--ember); font-weight:600; letter-spacing:.12em; }
+.dt h2{ font-size:clamp(36px,4.9vw,74px); margin:20px 0 6px; }
+.dt-en{ font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--muted); margin-bottom:22px; }
+.dt-lead{ font-size:clamp(15px,1.14vw,18px); line-height:1.7; color:var(--fg-1); margin:0; }
+.dt-copy .body{ margin:14px 0 0; }
+.dt-list{ list-style:none; margin:24px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:11px 24px; }
+.dt-list li{ position:relative; padding-left:16px; font-size:13px; line-height:1.58; color:var(--fg-2); }
+.dt-list li::before{ content:''; position:absolute; left:0; top:.6em; width:5px; height:5px; border-radius:50%; background:var(--vermilion); box-shadow:0 0 8px rgba(224,35,28,.5); }
+.dt-list li b{ color:var(--bone); font-weight:500; }
+.dt-acts{ display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.dt-btn{ position:relative; display:inline-flex; align-items:center; gap:12px; padding:15px 26px; border:1px solid var(--line); border-radius:100px; overflow:hidden; font-size:11px; font-weight:500; letter-spacing:.2em; text-transform:uppercase; color:var(--bone); transition:color .45s var(--ease), border-color .45s; cursor:pointer; }
+.dt-btn i{ position:absolute; inset:0; background:var(--bone); transform:translate3d(0,101%,0); transition:transform .62s var(--ease-out); z-index:-1; }
+.dt-btn span,.dt-btn svg{ position:relative; z-index:1; }
+.dt-btn:hover{ color:var(--ink); border-color:var(--bone); }
+.dt-btn:hover i{ transform:none; }
+.dt-btn:hover svg path{ stroke:var(--ink); }
+.dt-btn--quiet{ color:var(--fg-2); }
+.dt-note{ margin:18px 0 0; font-size:11px; line-height:1.75; color:var(--muted); }
+.dt-note b{ color:var(--ember); font-weight:600; letter-spacing:.08em; }
+.dt-fr{ position:relative; margin:0; aspect-ratio:1/1; overflow:hidden; background:rgba(var(--wash-2),.6); }
+.dt-fr img{ width:100%; height:100%; object-fit:cover; }
+.dt-fr::after{ content:''; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(5,7,10,0) 52%, rgba(5,7,10,.62) 100%); }
+.dt-tag{ position:absolute; left:14px; top:14px; z-index:2; display:inline-flex; align-items:center; gap:7px; padding:6px 11px; background:rgba(5,7,10,.62); border:1px solid rgba(223,231,224,.22); color:#efe9db; font-size:10px; letter-spacing:.18em; text-transform:uppercase; }
+.dt-tag b{ color:#ff8a6a; font-weight:600; }
+.dt-cap{ position:absolute; left:16px; right:16px; bottom:13px; z-index:2; display:flex; justify-content:space-between; align-items:baseline; gap:12px; color:#efe9db; font-size:10px; letter-spacing:.18em; text-transform:uppercase; }
+.dt-cap span:last-child{ color:rgba(239,233,219,.62); }
+@media (max-width:1080px){
+  .dt-grid{ grid-template-columns:1fr; gap:30px; }
+  .dt-fr{ max-width:min(520px,100%); }
+}
+@media (max-width:560px){
+  .dt-list{ grid-template-columns:1fr; }
+  .dt-acts{ gap:10px; }
+  .dt-btn{ padding:14px 22px; letter-spacing:.16em; }
+}
+/* 18+ age gate */
+.dt-modal{ position:fixed; inset:0; z-index:90; display:none; align-items:center; justify-content:center; padding:24px; background:rgba(3,5,8,.74); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+.dt-modal.on{ display:flex; }
+.dt-panel{ position:relative; width:min(430px,100%); padding:30px 28px 26px; background:var(--ink-2); border:1px solid var(--line); box-shadow:0 30px 80px -30px rgba(0,0,0,.8); }
+.dt-panel .eyebrow{ color:var(--muted); }
+.dt-panel h3{ margin:12px 0; font-size:22px; color:var(--bone); }
+.dt-panel p{ margin:0 0 8px; font-size:13px; line-height:1.75; color:var(--fg-2); }
+.dt-panel p b{ color:var(--bone); font-weight:500; }
+.dt-panel-acts{ display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+.dt-panel-acts .dt-btn{ padding:12px 22px; }
+.dt-x{ position:absolute; top:10px; right:12px; width:30px; height:30px; font-size:20px; line-height:1; color:var(--muted); }
+.dt-x:hover{ color:var(--bone); }
+html.dt-lock{ overflow:hidden; }
 
 /* — chapter II: pathways cards */
 .cards{ display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(10px,1.4vw,22px); align-items:start; }
@@ -1174,6 +1232,7 @@ html[data-theme="day"] .no-webgl .peek .peek-fr{ background:linear-gradient(160d
       <span class="mask-line"><span>触摸的造物。</span></span>
     </h1>
     <p class="hero-sub body" data-rv="up">WEN 的个人作品官网。网页、应用、相册与一点水墨气息，都收在这扇门后。</p>
+    <a class="hero-focus" href="#dragon" data-rv="up" data-cursor><b>18+</b><span>本期焦点 · 龙榻之上</span><i>↘</i></a>
   </div>
 
   <div class="hero-spacer"></div>
@@ -1236,7 +1295,7 @@ html[data-theme="day"] .no-webgl .peek .peek-fr{ background:linear-gradient(160d
     </div>
   </div>
   <div class="gate-stats" data-rv="up">
-    <div><b data-count-projects>09</b><span>件作品</span></div>
+    <div><b data-count-projects>10</b><span>件作品</span></div>
     <div><b data-count-kinds>05</b><span>种平台</span></div>
     <div><b data-updated>2026.12</b><span>最近更新</span></div>
     <div><b>∞</b><span>好奇心</span></div>
@@ -1294,6 +1353,43 @@ html[data-theme="day"] .no-webgl .peek .peek-fr{ background:linear-gradient(160d
   </div>
 </section>
 
+<!-- ============================================================ focus · 本期焦点 -->
+<section class="sec dt" id="dragon">
+  <div class="sec-head" data-rv="fade">
+    <span class="k"><b>★</b> — 本期焦点</span><span class="rule"></span><span class="k jp">Focus</span>
+  </div>
+  <div class="dt-grid">
+    <div class="dt-copy">
+      <span class="badge" data-rv="fade"><b>18+</b> 古风宫廷 · AI 角色扮演</span>
+      <h2 class="display" data-rv="up">龙榻之上</h2>
+      <div class="dt-en" data-rv="fade">Above the Dragon Throne</div>
+      <p class="dt-lead" data-rv="up">以禁军兵变废黜天启帝、自立为帝的永武皇帝程默，在朝堂与深宫之间周旋。废帝、太后、妃嫔、宫女、禁军统领各自持有独立的人设、秘密与态度，由 AI 逐个扮演，按各自立场回应你的每一句话。</p>
+      <p class="body" data-rv="up">四个可自由切换的剧本、圣旨与口谕、兵部十五州舆图、皇位更迭与人物关系，全部收在一个纯静态的 HTML 文件里；存档与配置只留在本机浏览器，无需注册。</p>
+      <ul class="dt-list">
+        <li data-rv="up"><b>四个剧本</b> · 原版、前传、春闱选秀、江南行</li>
+        <li data-rv="up"><b>多角色 AI</b> · 独立记忆，轮流应答不串戏</li>
+        <li data-rv="up"><b>朝堂与兵部</b> · 圣旨、十五州舆图与战争</li>
+        <li data-rv="up"><b>开箱即玩</b> · 内置模型，也可接自己的接口</li>
+      </ul>
+      <div class="dt-acts" data-rv="up">
+        <a class="dt-btn" href="https://wen20070312.github.io/huangcheng-web/" data-dt-open data-cursor>
+          <i></i><span>进入龙榻 · 18+</span>
+          <svg viewBox="0 0 14 14" fill="none" width="13" height="13"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.3"/></svg>
+        </a>
+        <a class="dt-btn dt-btn--quiet" href="https://github.com/wen20070312/huangcheng-web" target="_blank" rel="noopener noreferrer" data-cursor>
+          <i></i><span>GitHub 源码</span>
+        </a>
+      </div>
+      <p class="dt-note" data-rv="fade"><b>18+</b> 本作为成人向虚构剧情，登场角色均为 18 岁以上成年人。请确认你已满当地法定成年年龄。</p>
+    </div>
+    <figure class="dt-fr" data-rv="up">
+      <img src="assets/img/dragon-throne.webp" alt="《龙榻之上》主角永武皇帝程默的立绘" width="640" height="640" loading="lazy" decoding="async">
+      <span class="dt-tag"><b>18+</b> 主角 · 永武皇帝</span>
+      <figcaption class="dt-cap"><span>龙榻之上</span><span>Single-file · AI</span></figcaption>
+    </figure>
+  </div>
+</section>
+
 <!-- ============================================================ chapter III -->
 <section class="sec" id="lessons" data-cam="3">
   <!-- foreground: a low periphery for the atlas — wall fragment, basalt, one stand of grass -->
@@ -1312,69 +1408,76 @@ html[data-theme="day"] .no-webgl .peek .peek-fr{ background:linear-gradient(160d
     <span class="k"><b>03</b> — 全部作品</span><span class="rule"></span><span class="k jp">作品</span>
   </div>
   <div class="cur-head">
-    <h2 class="display h-sec" data-rv="up"><span data-works-title>九个作品，五种平台，一份好奇心。</span></h2>
+    <h2 class="display h-sec" data-rv="up"><span data-works-title>十个作品，五种平台，一份好奇心。</span></h2>
     <p class="body-lg" data-rv="up">每一件都出自一个具体的小念头，点开就能用，也能看到源码。新的作品会随 GitHub 仓库自动出现在这里。</p>
   </div>
-  <div class="cur" id="cur" data-grid="3">
+  <div class="cur" id="cur">
     <!-- PROJECTS:START -->
     <div class="les" data-les="0" data-cursor>
       <span class="k">01</span>
+      <h3>龙榻之上 · 18+ 古风宫廷 AI 角色扮演<em class="jp">WEB</em></h3>
+      <p>一部纯静态单文件的古风宫廷权谋角色扮演：你扮演兵变登基的永武皇帝程默，与废帝、太后、妃嫔、宫女、禁军统领周旋于朝堂与深宫。四个可切换剧本、多角色 AI 轮流扮演、圣旨口谕、兵部十五州舆图、皇位更迭与人物关系，全部存在本机浏览器里。</p>
+      <span class="t">打开 ↗</span><i class="bar"></i>
+      <a class="les-hit" href="https://wen20070312.github.io/huangcheng-web/" target="_blank" rel="noopener noreferrer" aria-label="打开 龙榻之上 · 18+ 古风宫廷 AI 角色扮演（新标签页）"></a>
+    </div>
+    <div class="les" data-les="1" data-cursor>
+      <span class="k">02</span>
       <h3>diye-tianxia<em class="jp">JavaScript</em></h3>
       <p>帝业：天下 —— 以中国古代王朝为背景的高自由度骑砍式历史战争沙盒 RPG（纯静态网页游戏，简体中文）</p>
       <span class="t">打开 ↗</span><i class="bar"></i>
       <a class="les-hit" href="https://wen20070312.github.io/diye-tianxia/" target="_blank" rel="noopener noreferrer" aria-label="打开 diye-tianxia（新标签页）"></a>
     </div>
-    <div class="les" data-les="1" data-cursor>
-      <span class="k">02</span>
+    <div class="les" data-les="2" data-cursor>
+      <span class="k">03</span>
       <h3>wind-grass<em class="jp">JavaScript</em></h3>
       <p>随风翻涌的草地 · WebGL 着色器思路拆解</p>
       <span class="t">打开 ↗</span><i class="bar"></i>
       <a class="les-hit" href="https://wen20070312.github.io/wind-grass/" target="_blank" rel="noopener noreferrer" aria-label="打开 wind-grass（新标签页）"></a>
     </div>
-    <div class="les" data-les="2" data-cursor>
-      <span class="k">03</span>
+    <div class="les" data-les="3" data-cursor>
+      <span class="k">04</span>
       <h3>triplea<em class="jp">Java</em></h3>
       <p>TripleA is a turn based strategy game and board game engine, similar to Axis &amp; Allies or Risk.</p>
       <span class="t">打开 ↗</span><i class="bar"></i>
       <a class="les-hit" href="https://triplea-game.org/" target="_blank" rel="noopener noreferrer" aria-label="打开 triplea（新标签页）"></a>
     </div>
-    <div class="les" data-les="3" data-cursor>
-      <span class="k">04</span>
+    <div class="les" data-les="4" data-cursor>
+      <span class="k">05</span>
       <h3>wen20070312.github.io<em class="jp">HTML</em></h3>
       <p>TripleA 原版中文网页版（用户站点）</p>
       <span class="t">打开 ↗</span><i class="bar"></i>
       <a class="les-hit" href="https://wen20070312.github.io/wen20070312.github.io/" target="_blank" rel="noopener noreferrer" aria-label="打开 wen20070312.github.io（新标签页）"></a>
     </div>
-    <div class="les" data-les="4" data-cursor>
-      <span class="k">05</span>
+    <div class="les" data-les="5" data-cursor>
+      <span class="k">06</span>
       <h3>triplea-web<em class="jp">HTML</em></h3>
       <p>钢铁战线 · 二战战略（TripleA 经典规则简体中文网页版）</p>
       <span class="t">打开 ↗</span><i class="bar"></i>
       <a class="les-hit" href="https://wen20070312.github.io/triplea-web/" target="_blank" rel="noopener noreferrer" aria-label="打开 triplea-web（新标签页）"></a>
     </div>
-    <div class="les" data-les="5" data-cursor>
-      <span class="k">06</span>
+    <div class="les" data-les="6" data-cursor>
+      <span class="k">07</span>
       <h3>生命的年轮 · 生活照片墙<em class="jp">WEB</em></h3>
       <p>把本地照片收进一道会呼吸的年轮：散落、环形、堆叠、展览四种形态，支持手势拨动照片、捏合缩放、划动翻页，年份主题筛选、沉浸看图、45 秒自动演示，还能一键保存画面与生成发圈海报，或一键清图；网页与安卓 App 双端可用。</p>
       <span class="t">打开 ↗</span><i class="bar"></i>
       <a class="les-hit" href="https://wen20070312.github.io/cloud189-photo-wall/" target="_blank" rel="noopener noreferrer" aria-label="打开 生命的年轮 · 生活照片墙（新标签页）"></a>
     </div>
-    <div class="les" data-les="6" data-cursor>
-      <span class="k">07</span>
+    <div class="les" data-les="7" data-cursor>
+      <span class="k">08</span>
       <h3>墨间 · 本项目官网<em class="jp">WEB</em></h3>
       <p>你正在看的这个页面本身：以暗夜山门、朱月与 WebGL 庭院为幕，中英混排的个人作品入口，收录全部 GitHub 项目。</p>
       <span class="t">打开 ↗</span><i class="bar"></i>
       <a class="les-hit" href="https://wen20070312.github.io/wen-ink-portfolio/" target="_blank" rel="noopener noreferrer" aria-label="打开 墨间 · 本项目官网（新标签页）"></a>
     </div>
-    <div class="les" data-les="7" data-cursor>
-      <span class="k">08</span>
+    <div class="les" data-les="8" data-cursor>
+      <span class="k">09</span>
       <h3>2027 新年营地<em class="jp">WEB</em></h3>
       <p>倒计时、照片墙、群聊、许愿与新年签，都收在一个页面里，给朋友们一起跨年。</p>
       <span class="t">打开 ↗</span><i class="bar"></i>
       <a class="les-hit" href="https://newyear-photo-wall.app.workbuddy.host/?sharecode=XNRXWUIYPZ" target="_blank" rel="noopener noreferrer" aria-label="打开 2027 新年营地（新标签页）"></a>
     </div>
-    <div class="les" data-les="8" data-cursor>
-      <span class="k">09</span>
+    <div class="les" data-les="9" data-cursor>
+      <span class="k">10</span>
       <h3>请假详情<em class="jp">APP</em></h3>
       <p>移动端请假详情页：编辑请假信息、查看审批流程、手写签名，也能打包成 Android APK。</p>
       <span class="t">打开 ↗</span><i class="bar"></i>
@@ -1430,14 +1533,14 @@ html[data-theme="day"] .no-webgl .peek .peek-fr{ background:linear-gradient(160d
         <circle cx="22" cy="25" r="8.6" fill="var(--vermilion)" fill-opacity=".9"/>
         <path d="M5 13h34M9 18.4h26M22 8.5v27" stroke="var(--bone)" stroke-width="1.5"/>
       </svg>
-      <p data-foot-lead>WEN 的个人作品官网。网页、应用、相册与一点水墨气息，九件正在生长的小东西，都安静地收在这扇门后。</p>
+      <p data-foot-lead>WEN 的个人作品官网。网页、应用、相册与一点水墨气息，十件正在生长的小东西，都安静地收在这扇门后。</p>
     </div>
     <div><h4>作品</h4><ul>
       <!-- WORKS:START -->
+      <li><a href="https://wen20070312.github.io/huangcheng-web/" target="_blank" rel="noopener noreferrer" data-cursor>龙榻之上 · 18+ 古风宫廷 AI 角色扮演</a></li>
       <li><a href="https://wen20070312.github.io/diye-tianxia/" target="_blank" rel="noopener noreferrer" data-cursor>diye-tianxia</a></li>
       <li><a href="https://wen20070312.github.io/wind-grass/" target="_blank" rel="noopener noreferrer" data-cursor>wind-grass</a></li>
       <li><a href="https://triplea-game.org/" target="_blank" rel="noopener noreferrer" data-cursor>triplea</a></li>
-      <li><a href="https://wen20070312.github.io/wen20070312.github.io/" target="_blank" rel="noopener noreferrer" data-cursor>wen20070312.github.io</a></li>
       <!-- WORKS:END -->
     </ul></div>
     <div><h4>导航</h4><ul>
@@ -5437,6 +5540,39 @@ function start() {
 
 if (document.readyState === 'complete' || document.readyState === 'interactive') setTimeout(boot, 0);
 else addEventListener('DOMContentLoaded', boot);
+})();
+</script>
+<!-- age gate for 龙榻之上 -->
+<div class="dt-modal" id="dt-modal" role="dialog" aria-modal="true" aria-labelledby="dt-title">
+  <div class="dt-panel">
+    <button class="dt-x" type="button" data-dt-close aria-label="关闭">×</button>
+    <div class="eyebrow">18+ · Age check</div>
+    <h3 id="dt-title">进入《龙榻之上》</h3>
+    <p>本作品为 <b>18+ 成人向</b>古风宫廷虚构剧情，登场角色均为 18 岁以上成年人。</p>
+    <p>请确认你已满所在地区的法定成年年龄，并自愿继续。</p>
+    <div class="dt-panel-acts">
+      <a class="dt-btn" href="https://wen20070312.github.io/huangcheng-web/" target="_blank" rel="noopener noreferrer" data-cursor><i></i><span>我已知晓，进入</span><svg viewBox="0 0 14 14" fill="none" width="13" height="13"><path d="M3 11 11 3M5 3h6v6" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      <button class="dt-btn dt-btn--quiet" type="button" data-dt-close data-cursor><i></i><span>先不进入</span></button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var modal = document.getElementById('dt-modal');
+  if (!modal) return;
+  var root = document.documentElement;
+  function open(e){ if (e) e.preventDefault(); modal.classList.add('on'); root.classList.add('dt-lock'); }
+  function close(){ modal.classList.remove('on'); root.classList.remove('dt-lock'); }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('[data-dt-open]')) { open(e); return; }
+    if (t.closest('[data-dt-close]')) { close(); return; }
+    if (t === modal) close();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && modal.classList.contains('on')) close(); });
+  var go = modal.querySelector('a.dt-btn');
+  if (go) go.addEventListener('click', function(){ close(); });
 })();
 </script>
 </body>

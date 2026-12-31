@@ -1,12 +1,44 @@
 {
   "username": "wen20070312",
   "order": [
+    "huangcheng-web",
+    "diye-tianxia",
+    "wind-grass",
+    "triplea",
+    "wen20070312.github.io",
+    "triplea-web",
     "cloud189-photo-wall",
     "wen-ink-portfolio",
     "newyear-camp",
     "leave-detail"
   ],
   "repos": {
+    "huangcheng-web": {
+      "title": "龙榻之上 · 18+ 古风宫廷 AI 角色扮演",
+      "kind": "WEB",
+      "desc": "一部纯静态单文件的古风宫廷权谋角色扮演：你扮演兵变登基的永武皇帝程默，与废帝、太后、妃嫔、宫女、禁军统领周旋于朝堂与深宫。四个可切换剧本、多角色 AI 轮流扮演、圣旨口谕、兵部十五州舆图、皇位更迭与人物关系，全部存在本机浏览器里。",
+      "tags": [
+        "18+",
+        "AI 角色扮演",
+        "古风宫廷",
+        "纯静态单文件"
+      ],
+      "links": [
+        {
+          "label": "进入龙榻（18+）",
+          "href": "https://wen20070312.github.io/huangcheng-web/",
+          "style": "primary",
+          "icon": "arrow"
+        },
+        {
+          "label": "GitHub 源码",
+          "href": "https://github.com/wen20070312/huangcheng-web",
+          "style": "quiet"
+        }
+      ],
+      "note": "18+ 成人向虚构内容；登场角色均为 18 岁以上成年人，请确认已达当地法定成年年龄",
+      "href": "https://wen20070312.github.io/huangcheng-web/"
+    },
     "cloud189-photo-wall": {
       "title": "生命的年轮 · 生活照片墙",
       "kind": "WEB",
